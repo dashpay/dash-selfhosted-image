@@ -69,8 +69,10 @@ grant**. Activation requires organization runner administration.
    and Platform repository **Actions: read / Contents: read / Pull requests: read /
    Commit statuses: read**. Keep its
    installation limited to Platform. The private key belongs only to the host
-   operator service. Existing Docker Hub credentials go only to the trusted
-   publisher through the caller's named secrets.
+   operator service. The trusted publisher signs in to Docker Hub
+   through an OIDC connection: Platform needs an environment `runner-image` whose
+   variable `DOCKERHUB_OIDC_CONNECTIONID` names it, and the caller must grant
+   `id-token: write`. No Docker Hub credential is stored or passed.
 5. Install a reviewed checkout at /opt/dash-selfhosted-image. Fill
    /etc/dash-ci-candidates/config.json from
    [the example](../deploy/candidate-controller.example.json). Zero IDs
