@@ -129,8 +129,10 @@ automatically replace or reconfigure any live runner.
 
 [image.yml](.github/workflows/image.yml) uses the same Docker login/metadata/
 Buildx/build-push action pattern as `dashpay/platform`, with commit-pinned actions
-and organization secrets `DOCKERHUB_USERNAME` / `DOCKERHUB_TOKEN`. The Docker Hub
-identity needs write permission for `dashpay/dash-selfhosted-image`.
+and signs in through a Docker Hub OIDC connection. No Docker credential is stored:
+the connection ID is the repository variable `DOCKERHUB_OIDC_CONNECTIONID`, and the
+connection's rules allow pushes to `dashpay/dash-selfhosted-image` from `main` and
+`v*` tags only.
 
 Pull requests build and test **without registry credentials**. Trusted `main`
 pushes (or manual runs on `main`) and `v*` release tags publish only after compiler,

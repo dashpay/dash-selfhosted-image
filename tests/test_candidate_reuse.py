@@ -177,6 +177,16 @@ class ReuseTests(unittest.TestCase):
         self.assertNotIn("cache-to:", build)
         self.assertLess(build.index("--kvm"), build.index("provenance: mode=max"))
 
+    def test_only_publisher_and_promoter_can_sign_in_and_no_secret_is_passed(self):
+        workflow = (ROOT / ".github/workflows/platform-candidate.yml").read_text()
+        self.assertNotIn("secrets.", workflow)
+        before, publishers = workflow.split("\n  publish:", 1)
+        self.assertNotIn("id-token", before)
+        self.assertNotIn("environment:", before)
+        for job in publishers.split("\n  promote:", 1):
+            self.assertEqual(job.count("id-token: write"), 1)
+            self.assertEqual(job.count("environment: runner-image"), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
